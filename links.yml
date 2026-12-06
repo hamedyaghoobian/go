@@ -1,0 +1,28 @@
+# Short links for my CS classes, served at https://hamedyaghoobian.com/go/
+#
+# Every link gets two addresses:
+#   short      /go/<course>/<slug>         follows the course's `current` term
+#   permanent  /go/<course>/<term>/<slug>  always this term (safe for old handouts)
+#
+# To add a link: add one line under the right term, then push (see README.md).
+#   slug:    lowercase letters, digits and hyphens; "/" for a sub-link (wire/board)
+#   title:   what students see on the course's link page
+#   to:      the full https:// address
+#   hidden:  true keeps it off the link page (the short link still works)
+#
+# Terms are written f26 (Fall 2026), s27 (Spring 2027), u27 (Summer 2027).
+
+base: https://hamedyaghoobian.com/go
+
+courses:
+  "330":
+    title: CSI 330 Machine Learning
+    current: f26
+    terms:
+      f26:
+        site:         { title: "Course tools page", to: "https://muhlenberg-cs.github.io/csi330-f26/" }
+        wire:         { title: "Wire It By Hand (Exam 2 extra credit)", to: "https://muhlenberg-cs.github.io/csi330-f26/wire-it-by-hand/" }
+        wire/board:   { title: "Wire It By Hand: live board", to: "https://muhlenberg-cs.github.io/csi330-f26/wire-it-by-hand/board/" }
+        wire/handout: { title: "Wire It By Hand: handout (PDF)", to: "https://muhlenberg-cs.github.io/csi330-f26/wire-it-by-hand/handout.pdf" }
+        tw:           { title: "Final Project Training Wheels", to: "https://muhlenberg-cs.github.io/csi330-f26/training-wheels/" }
+        tw/a:         { title: "Project A Training Wheels", to: "https://muhlenberg-cs.github.io/csi330-f26/training-wheels/project-a/" }
