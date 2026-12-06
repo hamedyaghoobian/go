@@ -337,7 +337,7 @@ def build() -> Path:
         )
 
     write(out / "index.html", page("Course links", (
-        "<main>\n<h1>Course links</h1>\n<p>Short links for Dr. Yaghoobian's computer science classes at Muhlenberg College.</p>\n"
+        "<main>\n<h1>Course links</h1>\n<p>Short links for computer science classes at Muhlenberg College.</p>\n"
         f"<ul>\n{''.join(course_rows)}\n</ul>\n</main>"
     )))
 

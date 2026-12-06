@@ -98,6 +98,8 @@ This preview doesn't run the typing-mistake fixes, because `http.server` has no 
 
 `build.py` reads `links.yml` and writes a plain static site to `_site/go/`. GitHub Pages serves this repo at `hamedyaghoobian.com/go/`, because it is a project site under the account whose user site owns that domain.
 
+**Keep in mind.** This only works while `hamedyaghoobian.com` is served by GitHub Pages from the `hamedyaghoobian.github.io` repo. If the domain ever moves to another host (for example Netlify), every `/go/` short link and printed QR code stops working until the same files are served there.
+
 **Redirects.** Each short link is a tiny `index.html` that redirects at once, using both a `<meta refresh>` and JavaScript. It returns HTTP 200, so Canvas and chat previews work. There is no server and no database.
 
 **Privacy.** Nothing is counted or logged. GitHub Pages keeps no visitor statistics that this repo can see.
