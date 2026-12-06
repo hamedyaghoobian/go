@@ -429,7 +429,7 @@ def build() -> Path:
     root_main = (
         '<article class="fp-page fp-page--wide">\n<header class="fp-head fp-head--d1">'
         '<p class="fp-head__n" aria-hidden="true">go</p><h1 class="fp-title">short links</h1>'
-        '<p class="fp-dek">Short links for computer science classes at Muhlenberg College, easy to type from a slide or a whiteboard.</p>'
+        '<p class="fp-dek">Short links for slides.</p>'
         f'</header>\n<div class="fp-body"><div class="fp-index">{"".join(course_rows)}</div></div>\n</article>'
     )
     write(out / "index.html", fp_page("Short links", [go_crumb], "/", root_main, depth=1))
