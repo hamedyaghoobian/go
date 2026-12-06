@@ -1,0 +1,38 @@
+<script>
+  (function () {
+    var s; try { s = localStorage.getItem('theme'); } catch (e) {}
+    var m = (s === 'light' || s === 'dark') ? s : 'system';
+    var d = m === 'dark' || (m === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.body.classList.toggle('dark', d);
+    document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+  })();
+</script>
+<a class="fp-skip" href="#content">skip to content</a><header class="fp-plate" role="banner">
+  <div class="fp-plate__row">
+    <nav class="fp-strip" aria-label="Sections">
+      <a class="fp-key" href="/" data-key="0"><span class="fp-key__n">0</span><span class="fp-key__t">home</span></a>
+      <a class="fp-key is-down" href="/pedagogy/" data-key="1"><span class="fp-key__n">1</span><span class="fp-key__t">teaching</span></a>
+      <a class="fp-key" href="/student-research/" data-key="2"><span class="fp-key__n">2</span><span class="fp-key__t">research</span></a>
+      <a class="fp-key" href="/publications/" data-key="3"><span class="fp-key__n">3</span><span class="fp-key__t">publications</span></a>
+      <a class="fp-key" href="/news/" data-key="4"><span class="fp-key__n">4</span><span class="fp-key__t">news</span></a>
+      <a class="fp-key" href="/tools/" data-key="5"><span class="fp-key__n">5</span><span class="fp-key__t">companions</span></a>
+      <a class="fp-key" href="/readings-otherwise/" data-key="6"><span class="fp-key__n">6</span><span class="fp-key__t">readings</span></a>
+      <a class="fp-key" href="/poems/" data-key="7"><span class="fp-key__n">7</span><span class="fp-key__t">poems</span></a>
+      <a class="fp-key" href="/commons/" data-key="8"><span class="fp-key__n">8</span><span class="fp-key__t">commons</span></a>
+    </nav>
+    <div class="fp-knob" role="group" aria-label="Theme">
+      <span class="fp-knob__marks">
+        <button type="button" data-theme-set="light" title="Light">L</button>
+        <button type="button" data-theme-set="dark" title="Dark">D</button>
+        <button type="button" data-theme-set="system" title="Auto: follow the system">A</button>
+      </span>
+      <button type="button" class="fp-knob__dial" aria-label="Turn the theme knob (\)" title="Theme · \"></button>
+    </div>
+  </div>
+  <div class="fp-crumb">
+    <p class="fp-crumb__path">{{CRUMB}}</p>
+    <p class="fp-crumb__keys" aria-hidden="true"><a class="fp-crumb__up" rel="up" href="{{UP}}" title="up"><span class="fp-k">esc</span>up</a>
+      <button type="button" class="fp-crumb__help" data-fp-help><span class="fp-k">i</span>keys</button>
+    </p>
+  </div>
+</header>

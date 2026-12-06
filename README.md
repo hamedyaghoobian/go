@@ -126,6 +126,8 @@ This preview doesn't run the typing-mistake fixes, because `http.server` has no 
 
 **Keep in mind.** This only works while `hamedyaghoobian.com` is served by GitHub Pages from the `hamedyaghoobian.github.io` repo. If the domain ever moves to another host (for example Netlify), every `/go/` short link and printed QR code stops working until the same files are served there.
 
+**Design.** The pages wear the faceplate of hamedyaghoobian.com. They load that site's own `/assets/main.css`, fonts and `faceplate.js`. The plate (section keys, theme knob, footer) is a copy in `faceplate/`, with the analytics tag left out. If you change the site's header or footer, copy the change into `faceplate/header.html` or `footer.html`. The page-specific bits (QR tile, projector view) are in `GO_STYLE` and `SHOW_STYLE` in `build.py` and use only the site's colour tokens.
+
 **Redirects.** Each short link is a tiny `index.html` that redirects at once, using both a `<meta refresh>` and JavaScript. It returns HTTP 200, so Canvas and chat previews work. There is no server and no database.
 
 **Privacy.** Nothing is counted or logged. GitHub Pages keeps no visitor statistics that this repo can see.

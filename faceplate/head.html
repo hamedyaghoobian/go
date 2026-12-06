@@ -1,0 +1,43 @@
+<!-- The faceplate head from hamedyaghoobian.com (_includes/head.html), minus the
+     analytics tag: short links are not counted. The stylesheet, fonts and key
+     script are the live site's own files, so these pages follow its design. -->
+<link rel="stylesheet" href="/assets/main.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=key3">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-light.png?v=key3" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-dark.png?v=key3" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E8EAF2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F2A9E" media="(prefers-color-scheme: dark)">
+<script>
+  // Theme knob, same storage key as the site, so a visitor's choice carries over.
+  (function () {
+    var ORDER = ['light', 'dark', 'system'];
+    var dark = function (m) { return m === 'dark' || (m === 'system' && matchMedia('(prefers-color-scheme: dark)').matches); };
+    function mode() { try { var s = localStorage.getItem('theme'); return ORDER.indexOf(s) >= 0 ? s : 'system'; } catch (e) { return 'system'; } }
+    function apply(m) {
+      document.body.classList.toggle('dark', dark(m));
+      document.documentElement.setAttribute('data-theme', dark(m) ? 'dark' : 'light');
+      document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.themeSet === m); });
+      var knob = document.querySelector('.fp-knob__dial');
+      if (knob) knob.style.setProperty('--turn', ({ light: -68, dark: -90, system: -112 })[m] + 'deg');
+    }
+    window.FPTheme = {
+      set: function (m) { try { localStorage.setItem('theme', m); } catch (e) {} apply(m); },
+      cycle: function () { var m = mode(); this.set(ORDER[(ORDER.indexOf(m) + 1) % 3]); },
+      mode: mode
+    };
+    document.addEventListener('DOMContentLoaded', function () {
+      apply(mode());
+      document.querySelectorAll('[data-theme-set]').forEach(function (b) {
+        b.addEventListener('click', function () { FPTheme.set(b.dataset.themeSet); });
+      });
+      var dial = document.querySelector('.fp-knob__dial');
+      if (dial) dial.addEventListener('click', function () { FPTheme.cycle(); });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (mode() === 'system') apply('system'); });
+    });
+  })();
+</script>
+<script>window.FP = window.FP || { _q: [], add: function (k) { this._q.push(k); } };</script>
+<script src="/assets/js/faceplate.js" defer></script>
