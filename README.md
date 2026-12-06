@@ -11,7 +11,33 @@ hamedyaghoobian.com/go/330/wire   →   https://muhlenberg-cs.github.io/csi330-f
 
 The whole site is generated from one file, [`links.yml`](links.yml).
 
-## Add or change a link
+## Quick way: `golink` in the terminal
+
+```bash
+golink quiz https://example.org/quiz-3
+```
+
+That one command does everything:
+- adds the line to `links.yml` under the course's current term;
+- checks it with the build;
+- commits and pushes;
+- copies `hamedyaghoobian.com/go/330/quiz` to your clipboard.
+
+The link is live about a minute later.
+
+| command | what it does |
+|---|---|
+| `golink quiz` | Uses the https:// address on your clipboard: copy the URL in the browser, then run this. |
+| `golink 330/quiz https://…` | Names the course. Needed once there is more than one course. |
+| `golink quiz https://… -t "Quiz 3 review"` | Sets the title. Otherwise golink reads it from the page. |
+| `golink quiz https://… --update` | Repoints an existing link. Same short link, same QR code. |
+| `golink quiz https://… --hidden` | Keeps the link off the course page. |
+| `golink quiz https://… --no-push` | Only edits `links.yml`. |
+| `golink list` | Shows the current links. |
+
+`golink` is a small wrapper in `~/.local/bin/golink` that runs `golink.py` from this repo with `uv`. It refuses a slug that already exists unless you pass `--update`. It also refuses a bad slug, a non-https address, or a course that isn't in `links.yml`.
+
+## Add or change a link by hand
 
 1. Open `links.yml` and add one line under the course and term:
 
